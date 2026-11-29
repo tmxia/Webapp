@@ -1206,6 +1206,9 @@ data class WebViewShellConfig(
     @SerializedName("openExternalLinks")
     val openExternalLinks: Boolean = false,
 
+    @SerializedName("openTappedLinksInBrowser")
+    val openTappedLinksInBrowser: Boolean = false,
+
     @SerializedName("initialScale")
     val initialScale: Int = 0,
 
@@ -1289,6 +1292,9 @@ data class WebViewShellConfig(
 
     @SerializedName("enableBackStatePreservation")
     val enableBackStatePreservation: Boolean = true,
+
+    @SerializedName("resumeLastPageOnLaunch")
+    val resumeLastPageOnLaunch: Boolean = false,
 
     @SerializedName("followSystemDarkMode")
     val followSystemDarkMode: Boolean = false,

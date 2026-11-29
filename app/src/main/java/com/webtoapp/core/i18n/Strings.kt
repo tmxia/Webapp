@@ -1208,6 +1208,8 @@ object Strings {
     val fullscreenVideoSetting: String get() = StringsB.fullscreenVideoSetting
     val externalLinksSetting: String get() = StringsB.externalLinksSetting
     val externalLinksSettingHint: String get() = StringsB.externalLinksSettingHint
+    val openTappedLinksInBrowser: String get() = StringsB.openTappedLinksInBrowser
+    val openTappedLinksInBrowserHint: String get() = StringsB.openTappedLinksInBrowserHint
     val crossOriginIsolationSetting: String get() = StringsB.crossOriginIsolationSetting
     val crossOriginIsolationSettingHint: String get() = StringsB.crossOriginIsolationSettingHint
     val viewportModeTitle: String get() = StringsB.viewportModeTitle
@@ -2556,6 +2558,14 @@ object Strings {
     val archArm64Desc: String get() = StringsD.archArm64Desc
     val archArm32: String get() = StringsD.archArm32
     val archArm32Desc: String get() = StringsD.archArm32Desc
+    val hostsBlockedPageTitle: String get() = StringsD.hostsBlockedPageTitle
+    val hostsBlockedPageHint: String get() = StringsD.hostsBlockedPageHint
+    val hostsUBlockQuickFixes: String get() = StringsD.hostsUBlockQuickFixes
+    val hostsUBlockQuickFixesDesc: String get() = StringsD.hostsUBlockQuickFixesDesc
+    val hostsUBlockBadware: String get() = StringsD.hostsUBlockBadware
+    val hostsUBlockBadwareDesc: String get() = StringsD.hostsUBlockBadwareDesc
+    val hostsUBlockUnbreak: String get() = StringsD.hostsUBlockUnbreak
+    val hostsUBlockUnbreakDesc: String get() = StringsD.hostsUBlockUnbreakDesc
     val hostsAdGuardDesc: String get() = StringsD.hostsAdGuardDesc
     val hostsStevenBlackDesc: String get() = StringsD.hostsStevenBlackDesc
     val hostsAdAwayDesc: String get() = StringsD.hostsAdAwayDesc
@@ -3668,6 +3678,8 @@ object Strings {
     val imageRepairDesc: String get() = StringsE.imageRepairDesc
     val scrollMemoryTitle: String get() = StringsE.scrollMemoryTitle
     val scrollMemoryDesc: String get() = StringsE.scrollMemoryDesc
+    val resumeLastPageOnLaunchTitle: String get() = StringsE.resumeLastPageOnLaunchTitle
+    val resumeLastPageOnLaunchDesc: String get() = StringsE.resumeLastPageOnLaunchDesc
     val backStatePreservationTitle: String get() = StringsE.backStatePreservationTitle
     val backStatePreservationDesc: String get() = StringsE.backStatePreservationDesc
     val followSystemDarkModeTitle: String get() = StringsE.followSystemDarkModeTitle
@@ -4011,6 +4023,8 @@ object Strings {
     val appModifierCloneNeedsOriginalIcon: String get() = StringsE.appModifierCloneNeedsOriginalIcon
     val appModifierCloneNoEnhancements: String get() = StringsE.appModifierCloneNoEnhancements
     val appModifierCloneEncryptedUnsupported: String get() = StringsE.appModifierCloneEncryptedUnsupported
+    val appModifierSplitApkUnsupported: String get() = StringsE.appModifierSplitApkUnsupported
+    val appModifierInstallerUnavailable: String get() = StringsE.appModifierInstallerUnavailable
     val appModifierPackageInUse: String get() = StringsE.appModifierPackageInUse
     val appModifierShortcutHint: String get() = StringsE.appModifierShortcutHint
     val appModifierWorking: String get() = StringsE.appModifierWorking

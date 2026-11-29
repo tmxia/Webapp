@@ -4319,6 +4319,7 @@ private fun com.webtoapp.data.model.WebViewConfig.toWebViewBlock(context: androi
 
         popupBlockerEnabled = popupBlockerEnabled,
         openExternalLinks = openExternalLinks,
+        openTappedLinksInBrowser = openTappedLinksInBrowser,
         showFloatingBackButton = showFloatingBackButton,
         backButtonBehavior = backButtonBehavior,
         forwardVolumeKeys = forwardVolumeKeys,
@@ -4387,6 +4388,7 @@ private fun WebApp.buildWebViewBehaviorBlock(): WebViewBehaviorBlock {
     enableImageRepair = webViewConfig.enableImageRepair,
     enableScrollMemory = webViewConfig.enableScrollMemory,
     enableBackStatePreservation = webViewConfig.enableBackStatePreservation,
+    resumeLastPageOnLaunch = webViewConfig.resumeLastPageOnLaunch,
     followSystemDarkMode = webViewConfig.followSystemDarkMode,
     enableClipboardPolyfill = webViewConfig.enableClipboardPolyfill,
     enableNotificationPolyfill = webNotificationPolyfill,

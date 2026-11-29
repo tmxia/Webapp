@@ -283,6 +283,7 @@ data class WebViewConfig(
     val downloadLocationMode: DownloadLocationMode = DownloadLocationMode.SYSTEM_DOWNLOAD,
     val customDownloadDirUri: String = "",
     val openExternalLinks: Boolean = false,
+    val openTappedLinksInBrowser: Boolean = false,
     val browserToolbarEnabled: Boolean = false,
     val toolbarShowTitle: Boolean = true,
     val toolbarShowUrl: Boolean = true,
@@ -365,6 +366,7 @@ data class WebViewConfig(
     val enableImageRepair: Boolean = true,
     val enableScrollMemory: Boolean = true,
     val enableBackStatePreservation: Boolean = true,
+    val resumeLastPageOnLaunch: Boolean = false,
 
     val enableKernelDisguise: Boolean = false,
     val kernelDisguiseLevel: KernelDisguiseLevel = KernelDisguiseLevel.STANDARD,

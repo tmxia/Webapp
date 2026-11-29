@@ -25,6 +25,7 @@ import com.webtoapp.WebToAppApplication
 import com.webtoapp.core.i18n.Strings
 import com.webtoapp.ui.theme.ShellTheme
 import com.webtoapp.core.webview.BackgroundMediaRuntime
+import com.webtoapp.core.webview.WebPageResume
 import com.webtoapp.core.webview.TranslateBridge
 import com.webtoapp.data.model.DisplayCutoutMode
 import com.webtoapp.data.model.KeyboardAdjustMode
@@ -102,6 +103,15 @@ class ShellActivity : AppCompatActivity() {
     private val mouseInputCompat = com.webtoapp.core.webview.MouseInputCompat()
 
     private val resumeStore by lazy { com.webtoapp.core.webview.WebViewResumeStore(this) }
+
+    internal var pageResume: WebPageResume? = null
+        private set
+
+    internal fun resolveBrowserStartUrl(url: String): String =
+        pageResume?.startUrl(
+            url,
+            allowResume = deepLinkUrl.value == null && url == normalizeShellTargetUrlForSecurity(shellConfig?.targetUrl.orEmpty())
+        ) ?: url
 
     internal fun noteExternalAppLaunch(sourceUrl: String?) {
         if (sourceUrl.isNullOrBlank()) return
@@ -344,6 +354,7 @@ class ShellActivity : AppCompatActivity() {
     private fun resetFreshBrowsingSession() {
         webViewStateBundle = null
         com.webtoapp.core.webview.WebViewManager.beginFreshBrowsingSession()
+        resumeStore.clearReadingPage(SHELL_RESUME_SESSION_KEY)
         val gecko = com.webtoapp.core.engine.EngineType.fromString(shellConfig?.engineType ?: "") ==
             com.webtoapp.core.engine.EngineType.GECKOVIEW
         if (gecko) {
@@ -368,9 +379,20 @@ class ShellActivity : AppCompatActivity() {
         webViewStateBundle = bundle
     }
 
-    internal fun clearWebViewRefs() {
-        webView = null
-        browserSurface = null
+    internal fun clearWebViewRefs(retired: WebView? = null) {
+        if (retired == null || webView === retired) {
+            webView = null
+            nativeBridge = null
+            translateBridge = null
+            mediaSessionBridge?.setPlaybackActiveListener(null)
+            mediaSessionBridge?.release()
+            mediaSessionBridge = null
+            backgroundMedia.bind(null as com.webtoapp.core.webview.MediaSessionBridge?)
+        }
+        if (retired == null || browserSurface?.webView === retired) {
+            pageResume?.detach()
+            browserSurface = null
+        }
     }
 
     internal fun releaseSurfaceRefs(surface: BrowserSurface?) {
@@ -459,6 +481,15 @@ class ShellActivity : AppCompatActivity() {
         clearBrowsingDataOnLaunch = config.webViewConfig.clearBrowsingDataOnLaunch
         if (clearBrowsingDataOnLaunch) {
             resetFreshBrowsingSession()
+        }
+        if (config.appType.equals("WEB", ignoreCase = true) &&
+            config.webViewConfig.resumeLastPageOnLaunch && !clearBrowsingDataOnLaunch
+        ) {
+            pageResume = WebPageResume(
+                resumeStore, SHELL_RESUME_SESSION_KEY, config.targetUrl, config.webViewConfig.javaScriptEnabled
+            )
+        } else {
+            resumeStore.clearReadingPage(SHELL_RESUME_SESSION_KEY)
         }
         notificationPolyfillEnabled = config.webViewConfig.enableNotificationPolyfill
         backgroundMedia.enabled = config.webViewConfig.backgroundMediaPlayback
@@ -603,6 +634,7 @@ class ShellActivity : AppCompatActivity() {
                 deepLinkUrl = deepLinkUrl.value,
                 onBrowserSurfaceCreated = { surface ->
                     browserSurface = surface
+                    pageResume?.attach(surface)
                     if (surface.webView == null) {
                         webView = null
                         com.webtoapp.core.shell.ShellLogger.i("ShellActivity", "Browser surface created (GeckoView), ECH engine active")
@@ -651,6 +683,7 @@ class ShellActivity : AppCompatActivity() {
                                         .isUsableRestoredUrl(restoredUrl, externalJumpUrl)
                                 ) {
                                     wv.tag = "state_restored"
+                                    pageResume?.restoreFromHistory(restoredUrl)
                                     com.webtoapp.core.shell.ShellLogger.i("ShellActivity", "WebView state restored from saved bundle")
                                 } else {
                                     com.webtoapp.core.shell.ShellLogger.i(
@@ -1124,6 +1157,7 @@ class ShellActivity : AppCompatActivity() {
     }
 
     override fun onPause() {
+        pageResume?.save()
         val keepMedia = backgroundMedia.onHostPause(!isFinishing && !isChangingConfigurations)
         super.onPause()
 
@@ -1175,6 +1209,7 @@ class ShellActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        pageResume?.detach()
         backgroundMedia.close()
         directoryPickerHost.cancelPending()
         com.webtoapp.core.webview.DirectoryPickerRegistry.uninstall(directoryPickerHost)

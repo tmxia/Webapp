@@ -509,6 +509,7 @@ data class WebViewBlock(
 
     val popupBlockerEnabled: Boolean = false,
     val openExternalLinks: Boolean = false,
+    val openTappedLinksInBrowser: Boolean = false,
     val showFloatingBackButton: Boolean = false,
     val backButtonBehavior: String = "GO_BACK",
     val forwardVolumeKeys: Boolean = false,
@@ -559,6 +560,7 @@ data class WebViewBehaviorBlock(
     val enableImageRepair: Boolean = false,
     val enableScrollMemory: Boolean = false,
     val enableBackStatePreservation: Boolean = false,
+    val resumeLastPageOnLaunch: Boolean = false,
     val followSystemDarkMode: Boolean = false,
     val enableClipboardPolyfill: Boolean = false,
     val enableNotificationPolyfill: Boolean = false,

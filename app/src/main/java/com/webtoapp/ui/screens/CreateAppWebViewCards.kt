@@ -1097,8 +1097,19 @@ fun BrowserAdvancedConfigCard(
                             WtaToggleRow(
                                 title = Strings.externalLinksSetting,
                                 subtitle = Strings.externalLinksSettingHint.ifDescriptionsShown(),
-                                checked = config.openExternalLinks,
-                                onCheckedChange = { onConfigChange(config.copy(openExternalLinks = it)) }
+                                checked = config.openExternalLinks && !config.openTappedLinksInBrowser,
+                                onCheckedChange = {
+                                    onConfigChange(config.copy(openExternalLinks = it, openTappedLinksInBrowser = false))
+                                }
+                            )
+                            WtaSectionDivider()
+                            WtaToggleRow(
+                                title = Strings.openTappedLinksInBrowser,
+                                subtitle = Strings.openTappedLinksInBrowserHint.ifDescriptionsShown(),
+                                checked = config.openTappedLinksInBrowser,
+                                onCheckedChange = {
+                                    onConfigChange(config.copy(openTappedLinksInBrowser = it, openExternalLinks = false))
+                                }
                             )
                             WtaSectionDivider()
                             WtaToggleRow(
@@ -1277,6 +1288,7 @@ fun BrowserAdvancedConfigCard(
                                     onConfigChange(
                                         config.copy(
                                             clearBrowsingDataOnLaunch = it,
+                                            resumeLastPageOnLaunch = !it && config.resumeLastPageOnLaunch,
                                             pwaOfflineEnabled = if (it) false else config.pwaOfflineEnabled
                                         )
                                     )
@@ -3346,6 +3358,7 @@ fun ErrorPageConfigCard(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SpecialSettingsCard(
+    supportsReadingResume: Boolean,
     config: com.webtoapp.data.model.WebViewConfig,
     onConfigChange: (com.webtoapp.data.model.WebViewConfig) -> Unit,
     runtimePermissions: com.webtoapp.data.model.ApkRuntimePermissions,
@@ -3427,6 +3440,17 @@ fun SpecialSettingsCard(
                                 onCheckedChange = { onConfigChange(config.copy(enableBackStatePreservation = it)) }
                             )
                             WtaSectionDivider()
+                            if (supportsReadingResume) {
+                                WtaToggleRow(
+                                    title = Strings.resumeLastPageOnLaunchTitle,
+                                    subtitle = Strings.resumeLastPageOnLaunchDesc.ifDescriptionsShown(),
+                                    icon = Icons.Outlined.PlayCircleOutline,
+                                    checked = config.resumeLastPageOnLaunch && !config.clearBrowsingDataOnLaunch,
+                                    enabled = !config.clearBrowsingDataOnLaunch,
+                                    onCheckedChange = { onConfigChange(config.copy(resumeLastPageOnLaunch = it)) }
+                                )
+                                WtaSectionDivider()
+                            }
                             WtaToggleRow(
                                 title = Strings.followSystemDarkModeTitle,
                                 subtitle = Strings.followSystemDarkModeDesc.ifDescriptionsShown(),

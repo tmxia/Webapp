@@ -1137,6 +1137,7 @@ class WebViewManager(
     }
 
     private val managedWebViews = java.util.WeakHashMap<WebView, Boolean>()
+    private val retiredWebViews = java.util.WeakHashMap<WebView, Boolean>()
     private val speechBridges = mutableMapOf<WebView, WebSpeechSynthesisBridge>()
 
     private val userscriptInjectionState =
@@ -1701,7 +1702,7 @@ class WebViewManager(
             val scriptWindowsAllowed = config.javaScriptCanOpenWindows &&
                 config.jsOpenWindowsPolicy != com.webtoapp.data.model.JsOpenWindowsPolicy.BLOCK &&
                 config.newWindowBehavior != NewWindowBehavior.BLOCK
-            settings.setSupportMultipleWindows(scriptWindowsAllowed)
+            settings.setSupportMultipleWindows(scriptWindowsAllowed || config.openTappedLinksInBrowser)
 
             webViewClient = createWebViewClient(config, callbacks, applyViewportMode = !zoomPlan.zoomActive)
 
@@ -2232,7 +2233,14 @@ class WebViewManager(
                     return false
                 }
 
-                if (!githubReleaseDownload && config.openExternalLinks && isExternalUrl(url, view?.url)) {
+                if (config.openTappedLinksInBrowser && !githubReleaseDownload &&
+                    BrowserLinkHandoff.isTappedNavigation(request, isUserGesture) &&
+                    BrowserLinkHandoff.canOpen(url, view?.url) && BrowserLinkHandoff.open(context, url)
+                ) return true
+
+                if (!config.openTappedLinksInBrowser && !githubReleaseDownload &&
+                    config.openExternalLinks && isExternalUrl(url, view?.url)
+                ) {
                     if (isLocalAppUrl(view?.url) && !isUserGesture) {
                         return false
                     }
@@ -3114,7 +3122,8 @@ class WebViewManager(
             }
 
             @RequiresApi(Build.VERSION_CODES.O)
-            override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
+            override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail?): Boolean {
+                if (isWebViewRetired(view)) return true
                 val didCrash = detail?.didCrash() == true
                 val reason = if (didCrash) {
                     "WebView render process crashed"
@@ -3123,28 +3132,21 @@ class WebViewManager(
                 }
                 AppLogger.e("WebViewManager", "$reason, rendererPriority=${detail?.rendererPriorityAtExit()}")
 
-                view?.let { goneView ->
-                    discardWebView(goneView)
-                    goneView.stopLoading()
-                    goneView.webChromeClient = null
-                    (goneView.parent as? android.view.ViewGroup)?.removeView(goneView)
-                    goneView.destroy()
+                try {
+                    if (config.errorPageConfig.showRenderCrashErrorUi) {
+                        callbacks.onError(
+                            -1003,
+                            if (didCrash) {
+                                "WebView render process crashed. Please reopen the page."
+                            } else {
+                                "WebView render process was killed due to memory pressure. Please reopen the page."
+                            }
+                        )
+                    }
+                    callbacks.onRenderProcessGone(view, didCrash)
+                } finally {
+                    destroyRetiredWebView(view)
                 }
-
-                if (config.errorPageConfig.showRenderCrashErrorUi) {
-                    callbacks.onError(
-                        -1003,
-                        if (didCrash) {
-                            "WebView render process crashed. Please reopen the page."
-                        } else {
-                            "WebView render process was killed due to memory pressure. Please reopen the page."
-                        }
-                    )
-                } else {
-                    AppLogger.d("WebViewManager", "Render crash UI suppressed by config")
-                }
-
-                callbacks.onRenderProcessGone(didCrash)
                 return true
             }
         }
@@ -3152,6 +3154,16 @@ class WebViewManager(
 
     private fun scheduleTransportWebViewDestroy(webView: WebView) {
         webView.postDelayed({ runCatching { webView.destroy() } }, TRANSPORT_WEBVIEW_TIMEOUT_MS)
+    }
+
+    fun isWebViewRetired(webView: WebView): Boolean = retiredWebViews.containsKey(webView)
+
+    fun destroyRetiredWebView(webView: WebView) {
+        if (retiredWebViews.put(webView, true) != null) return
+        discardWebView(webView)
+        webView.webChromeClient = null
+        (webView.parent as? android.view.ViewGroup)?.removeView(webView)
+        webView.destroy()
     }
 
     fun discardWebView(webView: WebView) {
@@ -3741,15 +3753,15 @@ class WebViewManager(
 
                 AppLogger.d("WebViewManager", "onCreateWindow: href=$href, behavior=${config.newWindowBehavior}")
 
-                if (ScriptWindowPolicy.keepRealPopup(href, config.newWindowBehavior) &&
-                    com.webtoapp.core.engine.ScriptPopupHost.canShow(context)
-                ) {
-                    return openRealScriptPopup(view, resultMsg)
+                if (config.openTappedLinksInBrowser && config.newWindowBehavior == NewWindowBehavior.BLOCK) {
+                    return false
                 }
 
                 val originalWebView = view
+                val openTappedLink = config.openTappedLinksInBrowser && isUserGesture && href != null &&
+                    BrowserLinkHandoff.canOpen(href, originalWebView.url)
 
-                fun openInSameWindow(): Boolean {
+                fun openInSameWindow(openTappedLink: Boolean = false): Boolean {
                     val transport = resultMsg?.obj as? WebView.WebViewTransport
                     if (transport != null) {
 
@@ -3758,8 +3770,11 @@ class WebViewManager(
                             override fun shouldOverrideUrlLoading(tempView: WebView?, request: WebResourceRequest?): Boolean {
                                 val url = request?.url?.toString()
                                 if (url != null) {
-                                    val safeUrl = normalizeHttpUrlForSecurity(url)
-                                    originalWebView.loadUrl(safeUrl)
+                                    val handedOff = openTappedLink &&
+                                        BrowserLinkHandoff.isTappedNavigation(request, hasGesture = true) &&
+                                        BrowserLinkHandoff.canOpen(url, originalWebView.url) &&
+                                        BrowserLinkHandoff.open(context, url)
+                                    if (!handedOff) originalWebView.loadUrl(normalizeHttpUrlForSecurity(url))
                                     tempView?.destroy()
                                 }
                                 return true
@@ -3770,6 +3785,19 @@ class WebViewManager(
                         scheduleTransportWebViewDestroy(tempWebView)
                     }
                     return true
+                }
+
+                if (openTappedLink) return openInSameWindow(openTappedLink = true)
+
+                if (config.openTappedLinksInBrowser &&
+                    (!config.javaScriptCanOpenWindows ||
+                        config.jsOpenWindowsPolicy == com.webtoapp.data.model.JsOpenWindowsPolicy.BLOCK)
+                ) return false
+
+                if (ScriptWindowPolicy.keepRealPopup(href, config.newWindowBehavior) &&
+                    com.webtoapp.core.engine.ScriptPopupHost.canShow(context)
+                ) {
+                    return openRealScriptPopup(view, resultMsg)
                 }
 
                 if (href != null && isOAuthServiceRequest(href)) {
@@ -6377,6 +6405,10 @@ class WebViewManager(
                     var p = window.__wtaNativeHttpPending[id];
                     if (p) { delete window.__wtaNativeHttpPending[id]; p(raw); }
                 };
+                window.__wtaNativeHttpUploadProgress = function(id, loaded, total) {
+                    var pending = window.__wtaNativeHttpPending[id];
+                    if (pending && pending.upload) pending.upload(loaded, total);
+                };
                 var nativeHttpSeq = 0;
 
                 function parseBridgeResult(raw) {
@@ -6393,7 +6425,7 @@ class WebViewManager(
                         typeof window.NativeBridge.httpRequest === 'function');
                 }
 
-                function nativeHttpRequest(payload, signal, stream) {
+                function nativeHttpRequest(payload, signal, stream, uploadProgress) {
                     if (!hasNativeHttpRequest()) {
                         return Promise.reject(new TypeError(
                             'Native private network bridge is unavailable. ' +
@@ -6406,7 +6438,8 @@ class WebViewManager(
                             url: payload.url,
                             method: payload.method || 'GET',
                             headers: payload.headers || {},
-                            bodyBase64: bodyBase64
+                            bodyBase64: bodyBase64,
+                            reportUpload: uploadProgress ? true : undefined
                         });
                         var asyncRequest = stream && typeof window.NativeBridge.httpRequestStreamAsync === 'function'
                             ? window.NativeBridge.httpRequestStreamAsync : window.NativeBridge.httpRequestAsync;
@@ -6436,6 +6469,7 @@ class WebViewManager(
                                     cleanup();
                                     resolve(raw);
                                 };
+                                window.__wtaNativeHttpPending[id].upload = uploadProgress;
                                 if (signal) signal.addEventListener('abort', onAbort, { once: true });
                                 try {
                                     asyncRequest.call(window.NativeBridge, requestJson, id);

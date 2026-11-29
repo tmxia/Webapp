@@ -43,8 +43,7 @@ fun createShellWebViewCallbacks(
     updateProgress: (Int) -> Unit,
     updateError: (String?) -> Unit,
     updateNavigation: (canBack: Boolean, canForward: Boolean) -> Unit,
-    updateWebViewRef: (WebView?) -> Unit,
-    notifyRecreationKeyIncrement: () -> Unit,
+    onWebViewRetired: (WebView) -> Unit,
     notifyLongPressMenu: (LongPressHandler.LongPressResult, Float, Float) -> Unit,
     resetStatusBarAutoColor: () -> Unit = {},
     scheduleStatusBarAutoColorSample: () -> Unit = {},
@@ -53,6 +52,7 @@ fun createShellWebViewCallbacks(
 ): WebViewCallbacks {
     return object : WebViewCallbacks {
         override fun onPageStarted(url: String?) {
+            (context as? ShellActivity)?.pageResume?.onPageStarted()
             if (url == "about:blank") return
             updateError(null)
             (context as? ShellActivity)?.onShellPageStarted()
@@ -98,12 +98,14 @@ fun createShellWebViewCallbacks(
         }
 
         override fun onPageCommitVisible(url: String?) {
+            (context as? ShellActivity)?.pageResume?.onPageCommitVisible(url)
             scheduleStatusBarAutoColorSample()
         }
 
         override fun onPageFinished(url: String?) {
             if (url == "about:blank") return
             updateLoading(false)
+            (context as? ShellActivity)?.pageResume?.onPageFinished(url)
             onRefreshFinished()
             updateUrl(url ?: "")
             com.webtoapp.core.shell.ShellLogger.logWebView("Loading complete", url ?: "")
@@ -141,12 +143,14 @@ fun createShellWebViewCallbacks(
         override fun onIconReceived(icon: Bitmap?) {}
 
         override fun onError(errorCode: Int, description: String) {
+            (context as? ShellActivity)?.pageResume?.onPageFailed()
             updateError(description)
             updateLoading(false)
             com.webtoapp.core.shell.ShellLogger.logWebView("加载错误", currentUrlProvider(), "errorCode=$errorCode, description=$description")
         }
 
         override fun onSslError(error: String) {
+            (context as? ShellActivity)?.pageResume?.onPageFailed()
             updateError(Strings.sslError)
             com.webtoapp.core.shell.ShellLogger.logWebView("SSL错误", currentUrlProvider(), error)
         }
@@ -301,11 +305,10 @@ fun createShellWebViewCallbacks(
             return LongPressHapticGate.finish(webView, hapticOnActionOnly, handled)
         }
 
-        override fun onRenderProcessGone(didCrash: Boolean) {
-            AppLogger.w("ShellActivity", "Render process gone (crash=$didCrash), triggering WebView recreation")
-            updateWebViewRef(null)
+        override fun onRenderProcessGone(webView: WebView, didCrash: Boolean) {
+            AppLogger.w("ShellActivity", "Render process gone (crash=$didCrash)")
             updateError(null)
-            notifyRecreationKeyIncrement()
+            onWebViewRetired(webView)
         }
     }
 }

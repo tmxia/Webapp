@@ -416,16 +416,16 @@ object StringsE {
         AppLanguage.KOREAN -> "기능 태그 생성 중"
     }
     val cwsAdBlockTip: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "需要广告拦截？试试内置广告过滤（hosts 规则 + 20 个过滤列表），无需安装扩展"
-        AppLanguage.ENGLISH -> "Need ad blocking? Try the built-in ad blocker (hosts rules + 20 filter lists) instead of an extension"
-        AppLanguage.ARABIC -> "تحتاج إلى حظر الإعلانات؟ جرّب مانع الإعلانات المدمج (قواعد hosts + 20 قائمة تصفية) بدلاً من الإضافة"
-        AppLanguage.PORTUGUESE -> "Precisa bloquear anúncios? Experimente o bloqueador de anúncios integrado (regras hosts + 20 listas de filtros) em vez de uma extensão"
-        AppLanguage.SPANISH -> "¿Necesitas bloquear anuncios? Prueba el bloqueador integrado (reglas hosts + 20 listas de filtros) en lugar de una extensión"
-        AppLanguage.FRENCH -> "Besoin de bloquer les pubs ? Essayez le bloqueur intégré (règles hosts + 20 listes de filtres) au lieu d'une extension"
-        AppLanguage.GERMAN -> "Werbeblocker nötig? Probieren Sie den integrierten Blocker (hosts-Regeln + 20 Filterlisten) statt einer Erweiterung"
-        AppLanguage.RUSSIAN -> "Нужна блокировка рекламы? Попробуйте встроенный блокировщик (правила hosts + 20 списков фильтров) вместо расширения"
-        AppLanguage.JAPANESE -> "広告ブロックが必要ですか？拡張機能の代わりに内蔵ブロッカー（hosts ルール + 20 のフィルターリスト）をお試しください"
-        AppLanguage.KOREAN -> "광고 차단이 필요하신가요? 확장 프로그램 대신 내장 광고 차단기(hosts 규칙 + 필터 목록 20개)를 사용해 보세요"
+        AppLanguage.CHINESE -> "需要广告拦截？试试内置广告过滤（hosts 规则 + 23 个过滤列表），无需安装扩展"
+        AppLanguage.ENGLISH -> "Need ad blocking? Try the built-in ad blocker (hosts rules + 23 filter lists) instead of an extension"
+        AppLanguage.ARABIC -> "تحتاج إلى حظر الإعلانات؟ جرّب مانع الإعلانات المدمج (قواعد hosts + 23 قائمة تصفية) بدلاً من الإضافة"
+        AppLanguage.PORTUGUESE -> "Precisa bloquear anúncios? Experimente o bloqueador de anúncios integrado (regras hosts + 23 listas de filtros) em vez de uma extensão"
+        AppLanguage.SPANISH -> "¿Necesitas bloquear anuncios? Prueba el bloqueador integrado (reglas hosts + 23 listas de filtros) en lugar de una extensión"
+        AppLanguage.FRENCH -> "Besoin de bloquer les pubs ? Essayez le bloqueur intégré (règles hosts + 23 listes de filtres) au lieu d'une extension"
+        AppLanguage.GERMAN -> "Werbeblocker nötig? Probieren Sie den integrierten Blocker (hosts-Regeln + 23 Filterlisten) statt einer Erweiterung"
+        AppLanguage.RUSSIAN -> "Нужна блокировка рекламы? Попробуйте встроенный блокировщик (правила hosts + 23 списков фильтров) вместо расширения"
+        AppLanguage.JAPANESE -> "広告ブロックが必要ですか？拡張機能の代わりに内蔵ブロッカー（hosts ルール + 23 のフィルターリスト）をお試しください"
+        AppLanguage.KOREAN -> "광고 차단이 필요하신가요? 확장 프로그램 대신 내장 광고 차단기(hosts 규칙 + 필터 목록 23개)를 사용해 보세요"
     }
     val cwsTagAdBlocking: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "广告拦截"
@@ -9134,6 +9134,33 @@ object StringsE {
         AppLanguage.JAPANESE -> "スクロール位置を記憶し、戻る時に復元します。独自のスクロールを管理する SPA と競合する可能性があります。必要に応じて無効化してください。"
         AppLanguage.KOREAN -> "스크롤 위치를 기억하고 뒤로 갈 때 복원합니다. 자체 스크롤을 관리하는 SPA와 충돌할 수 있습니다; 필요시 비활성화하세요."
     }
+
+    val resumeLastPageOnLaunchTitle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "启动时继续浏览"
+        AppLanguage.ENGLISH -> "Resume Last Page on Launch"
+        AppLanguage.ARABIC -> "استئناف آخر صفحة عند التشغيل"
+        AppLanguage.PORTUGUESE -> "Retomar a última página ao abrir"
+        AppLanguage.SPANISH -> "Retomar la última página al iniciar"
+        AppLanguage.FRENCH -> "Reprendre la dernière page au lancement"
+        AppLanguage.GERMAN -> "Letzte Seite beim Start fortsetzen"
+        AppLanguage.RUSSIAN -> "Открывать последнюю страницу при запуске"
+        AppLanguage.JAPANESE -> "起動時に最後のページを再開"
+        AppLanguage.KOREAN -> "시작할 때 마지막 페이지 다시 열기"
+    }
+
+    val resumeLastPageOnLaunchDesc: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "重新打开应用时，回到上次访问的网页和滚动位置。"
+        AppLanguage.ENGLISH -> "Reopen the last visited page at its previous scroll position."
+        AppLanguage.ARABIC -> "إعادة فتح آخر صفحة تمت زيارتها عند موضع التمرير السابق."
+        AppLanguage.PORTUGUESE -> "Reabra a última página visitada na posição de rolagem anterior."
+        AppLanguage.SPANISH -> "Vuelve a abrir la última página visitada en la posición de desplazamiento anterior."
+        AppLanguage.FRENCH -> "Rouvre la dernière page consultée à la position de défilement précédente."
+        AppLanguage.GERMAN -> "Öffnet die zuletzt besuchte Seite an der vorherigen Scrollposition."
+        AppLanguage.RUSSIAN -> "Открывает последнюю посещённую страницу на прежней позиции прокрутки."
+        AppLanguage.JAPANESE -> "最後に閲覧したページを以前のスクロール位置で開きます。"
+        AppLanguage.KOREAN -> "마지막으로 방문한 페이지를 이전 스크롤 위치에서 다시 엽니다."
+    }
+
     val backStatePreservationTitle: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "返回状态保留"
         AppLanguage.ENGLISH -> "Back Navigation State Preservation"
@@ -12416,6 +12443,32 @@ object StringsE {
         AppLanguage.RUSSIAN -> "Клон не поддерживает splash, активацию и объявление. Используйте ярлык или отключите их"
         AppLanguage.JAPANESE -> "クローンはスプラッシュ/認証/お知らせに未対応。ショートカットを使うかこれらを無効にしてください"
         AppLanguage.KOREAN -> "클론 설치는 스플래시, 활성화, 공지를 지원하지 않습니다. 바로가기를 쓰거나 해당 기능을 끄세요"
+    }
+
+    val appModifierSplitApkUnsupported: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "此应用由多个 APK 组成，暂不支持克隆。仍可创建快捷方式。"
+        AppLanguage.ENGLISH -> "Cloning split APKs is unsupported. You can still create a shortcut."
+        AppLanguage.ARABIC -> "استنساخ حزم APK المجزأة غير مدعوم. لا يزال بإمكانك إنشاء اختصار."
+        AppLanguage.PORTUGUESE -> "A clonagem de APKs divididos não é compatível. Você ainda pode criar um atalho."
+        AppLanguage.SPANISH -> "No se admite la clonación de APK divididos. Aún puedes crear un acceso directo."
+        AppLanguage.FRENCH -> "Le clonage des APK fractionnés n’est pas pris en charge. Vous pouvez toujours créer un raccourci."
+        AppLanguage.GERMAN -> "Split-APKs können nicht geklont werden. Sie können weiterhin eine Verknüpfung erstellen."
+        AppLanguage.RUSSIAN -> "Клонирование раздельных APK не поддерживается. Вы можете создать ярлык."
+        AppLanguage.JAPANESE -> "分割 APK の複製には対応していません。ショートカットは作成できます。"
+        AppLanguage.KOREAN -> "분할 APK 복제는 지원되지 않습니다. 바로가기는 만들 수 있습니다."
+    }
+
+    val appModifierInstallerUnavailable: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "APK 已生成，安装程序未打开。可以重试，或稍后在文件管理器中安装。"
+        AppLanguage.ENGLISH -> "The APK is ready. The installer did not open. Try again or install it later from File Manager."
+        AppLanguage.ARABIC -> "حزمة APK جاهزة. لم يفتح المثبّت. أعد المحاولة أو ثبّتها لاحقًا من مدير الملفات."
+        AppLanguage.PORTUGUESE -> "O APK está pronto. O instalador não abriu. Tente novamente ou instale mais tarde no Gerenciador de arquivos."
+        AppLanguage.SPANISH -> "El APK está listo. El instalador no se abrió. Vuelve a intentarlo o instálalo más tarde desde el gestor de archivos."
+        AppLanguage.FRENCH -> "L’APK est prêt. Le programme d’installation ne s’est pas ouvert. Réessayez ou installez-le plus tard depuis le gestionnaire de fichiers."
+        AppLanguage.GERMAN -> "Die APK ist fertig. Das Installationsprogramm wurde nicht geöffnet. Versuchen Sie es erneut oder installieren Sie sie später über den Dateimanager."
+        AppLanguage.RUSSIAN -> "APK готов. Установщик не открылся. Повторите попытку или установите APK позже через файловый менеджер."
+        AppLanguage.JAPANESE -> "APK を作成しました。インストーラーを開けませんでした。再試行するか、後でファイル管理からインストールしてください。"
+        AppLanguage.KOREAN -> "APK가 준비되었습니다. 설치 프로그램이 열리지 않았습니다. 다시 시도하거나 나중에 파일 관리자에서 설치하세요."
     }
 
     val appModifierCloneEncryptedUnsupported: String get() = when (Strings.lang) {

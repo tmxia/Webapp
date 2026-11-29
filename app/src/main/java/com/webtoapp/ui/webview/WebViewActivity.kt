@@ -5,6 +5,7 @@ import com.webtoapp.core.engine.EngineViewFactory
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.webtoapp.ui.components.PremiumButton
 import com.webtoapp.ui.components.AutoRefreshCountdownChip
+import com.webtoapp.ui.components.rememberAutoRefreshController
 
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -82,6 +83,7 @@ import com.webtoapp.data.model.LongPressMenuStyle
 import com.webtoapp.data.model.HtmlLoadMode
 import com.webtoapp.data.model.SplashOrientation
 import com.webtoapp.data.model.SplashType
+import com.webtoapp.data.model.AppType
 import com.webtoapp.data.model.WebApp
 import com.webtoapp.data.model.withNotificationPolyfill
 import com.webtoapp.data.model.hasAnyToolbarItem
@@ -112,6 +114,7 @@ import com.webtoapp.ui.shared.effectiveBottomContentPadding
 import com.webtoapp.ui.shared.pageEdgeBands
 import com.webtoapp.ui.shared.needsPanelImePadding
 import com.webtoapp.ui.shared.parseBandColor
+import com.webtoapp.ui.shared.webViewScaffoldInsets
 import com.webtoapp.ui.shell.ConsoleLevel
 import com.webtoapp.ui.shell.ConsoleLogEntry
 import com.webtoapp.ui.shell.ConsolePanel
@@ -893,6 +896,33 @@ open class WebViewActivity : AppCompatActivity() {
     private var webViewStateBundle: Bundle? = null
     private val resumeStore by lazy { com.webtoapp.core.webview.WebViewResumeStore(this) }
 
+    internal var pageResume: com.webtoapp.core.webview.WebPageResume? = null
+        private set
+
+    internal fun attachPageResume(app: WebApp?, surface: BrowserSurface) {
+        val key = sessionKey ?: return
+        if (app?.appType != AppType.WEB || !app.webViewConfig.resumeLastPageOnLaunch ||
+            app.webViewConfig.clearBrowsingDataOnLaunch
+        ) {
+            pageResume?.detach()
+            pageResume = null
+            resumeStore.clearReadingPage(key)
+            return
+        }
+        val resume = pageResume ?: com.webtoapp.core.webview.WebPageResume(
+            resumeStore, key, app.url, app.webViewConfig.javaScriptEnabled
+        ).also { pageResume = it }
+        resume.attach(surface)
+    }
+
+    internal fun resolveBrowserStartUrl(url: String): String {
+        val resume = pageResume
+        if (resume == null) return consumeResumeUrl() ?: url
+        if (resumeConsumed) return url
+        markResumeConsumed()
+        return resume.startUrl(url, allowResume = normalizeWebUrlForSecurity(sessionBaseUrl()) == url)
+    }
+
     private val mouseInputCompat = com.webtoapp.core.webview.MouseInputCompat()
     private var sessionKey: String? = null
     private var launchDirectUrl: String? = null
@@ -1417,6 +1447,7 @@ open class WebViewActivity : AppCompatActivity() {
 
     override fun onPause() {
         if (trackedAppId > 0) usageTracker?.trackPause(trackedAppId)
+        pageResume?.save()
         persistResumeUrl()
         val keepMedia = backgroundMedia.onHostPause(!isFinishing && !isChangingConfigurations)
         if (!keepMedia) {
@@ -1461,9 +1492,19 @@ open class WebViewActivity : AppCompatActivity() {
         webViewStateBundle = bundle
     }
 
-    internal fun clearWebViewRefs() {
-        webView = null
-        browserSurface = null
+    internal fun clearWebViewRefs(retired: WebView? = null) {
+        if (retired == null || webView === retired) {
+            webView = null
+            nativeBridge = null
+            mediaSessionBridge?.setPlaybackActiveListener(null)
+            mediaSessionBridge?.release()
+            mediaSessionBridge = null
+            backgroundMedia.bind(null as com.webtoapp.core.webview.MediaSessionBridge?)
+        }
+        if (retired == null || browserSurface?.webView === retired) {
+            pageResume?.detach()
+            browserSurface = null
+        }
     }
 
     internal fun releaseSurfaceRefs(surface: BrowserSurface?) {
@@ -1531,6 +1572,7 @@ open class WebViewActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        pageResume?.detach()
         directoryPickerHost.cancelPending()
         com.webtoapp.core.webview.DirectoryPickerRegistry.uninstall(directoryPickerHost)
 
@@ -1733,7 +1775,15 @@ fun WebViewScreen(
     val goHttpServer = remember(webApp?.id) { com.webtoapp.core.webview.LocalHttpServer(context) }
     var goAppRetryTrigger by remember { mutableIntStateOf(0) }
 
-    var autoRefreshController by remember { mutableStateOf<com.webtoapp.core.webview.AutoRefreshController?>(null) }
+    val autoRefreshConfig = webApp?.webViewConfig
+    val autoRefreshController = rememberAutoRefreshController(
+        enabled = autoRefreshConfig?.autoRefreshEnabled == true &&
+            (webApp?.activationEnabled != true || isActivated) &&
+            (browserSurfaceRef != null || webViewRef != null),
+        intervalSec = autoRefreshConfig?.autoRefreshIntervalSec ?: 60,
+        sessionKey = webApp?.id,
+        onReload = { reloadBrowser() }
+    )
     val autoRefreshRemaining = autoRefreshController?.remainingSeconds?.collectAsStateWithLifecycle()?.value ?: 0
 
     fun usesPageEdgeColor(app: WebApp?): Boolean {
@@ -1786,24 +1836,8 @@ fun WebViewScreen(
         }
     }
 
-    LaunchedEffect(webApp?.id, webApp?.webViewConfig?.autoRefreshEnabled, webApp?.webViewConfig?.autoRefreshIntervalSec, webApp?.webViewConfig?.autoRefreshShowCountdown, isActivated) {
-        autoRefreshController?.stop()
-        autoRefreshController = null
-        val app = webApp ?: return@LaunchedEffect
-        if (!app.webViewConfig.autoRefreshEnabled) return@LaunchedEffect
-        if (app.activationEnabled && !isActivated) return@LaunchedEffect
-        val controller = com.webtoapp.core.webview.AutoRefreshController(
-            intervalSec = app.webViewConfig.autoRefreshIntervalSec.coerceAtLeast(1),
-            showCountdown = app.webViewConfig.autoRefreshShowCountdown,
-            onReload = { reloadBrowser() }
-        )
-        autoRefreshController = controller
-        controller.start()
-    }
-
     DisposableEffect(Unit) {
         onDispose {
-            autoRefreshController?.stop()
             statusBarColorTracker?.detach()
             statusBarColorTracker = null
             onStatusBarAutoColorChanged?.invoke(null)
@@ -2920,6 +2954,7 @@ fun WebViewScreen(
             override fun onPageStarted(url: String?) {
 
                 if (url == "about:blank") return
+                (context as? WebViewActivity)?.pageResume?.onPageStarted()
                 isLoading = true
                 currentUrl = url ?: ""
                 errorMessage = null
@@ -2937,6 +2972,7 @@ fun WebViewScreen(
             }
 
             override fun onPageCommitVisible(url: String?) {
+                (context as? WebViewActivity)?.pageResume?.onPageCommitVisible(url)
                 statusBarColorTracker?.scheduleSample(48L, settle = true)
             }
 
@@ -2962,6 +2998,7 @@ fun WebViewScreen(
 
             override fun onPageFinished(url: String?) {
                 if (url == "about:blank") return
+                (context as? WebViewActivity)?.pageResume?.onPageFinished(url)
                 isLoading = false
                 isRefreshing = false
                 if (url != null && !url.startsWith("file:///")) {
@@ -3005,12 +3042,14 @@ fun WebViewScreen(
             override fun onIconReceived(icon: Bitmap?) {}
 
             override fun onError(errorCode: Int, description: String) {
+                (context as? WebViewActivity)?.pageResume?.onPageFailed()
                 errorMessage = description
                 isLoading = false
                 isRefreshing = false
             }
 
             override fun onSslError(error: String) {
+                (context as? WebViewActivity)?.pageResume?.onPageFailed()
                 errorMessage = Strings.sslError
             }
 
@@ -3283,14 +3322,21 @@ fun WebViewScreen(
                 )).takeLast(CONSOLE_LOG_CAP)
             }
 
-            override fun onRenderProcessGone(didCrash: Boolean) {
-                AppLogger.w("WebViewActivity", "Render process gone (crash=$didCrash), triggering WebView recreation")
-                webViewRef = null
+            override fun onRenderProcessGone(webView: WebView, didCrash: Boolean) {
                 errorMessage = null
+                if (webViewRef !== webView && browserSurfaceRef?.webView !== webView) return
+                AppLogger.w("WebViewActivity", "Render process gone (crash=$didCrash), triggering WebView recreation")
+                if (webViewRef === webView) webViewRef = null
+                if (browserSurfaceRef?.webView === webView) browserSurfaceRef = null
+                (context as? WebViewActivity)?.clearWebViewRefs(webView)
+                statusBarColorTracker?.detach()
+                statusBarColorTracker = null
+
+                val app = webApp
+                if (app?.appType == com.webtoapp.data.model.AppType.MULTI_WEB) return
 
                 webViewRecreationKey++
 
-                val app = webApp
                 when (app?.appType) {
                     com.webtoapp.data.model.AppType.PHP_APP -> phpAppRetryTrigger++
                     com.webtoapp.data.model.AppType.NODEJS_APP -> nodeJsAppRetryTrigger++
@@ -3325,13 +3371,8 @@ fun WebViewScreen(
                         stillCurrent = { webViewRef === wv }
                     ) {
                         AppLogger.w("WebViewActivity", "Renderer unresponsive after resume — recreating WebView")
-                        runCatching {
-                            wv.stopLoading()
-                            (wv.parent as? android.view.ViewGroup)?.removeView(wv)
-                            wv.destroy()
-                        }
-                        webViewManager.discardWebView(wv)
-                        webViewCallbacks.onRenderProcessGone(false)
+                        webViewCallbacks.onRenderProcessGone(wv, false)
+                        webViewManager.destroyRetiredWebView(wv)
                     }
                 }
             }
@@ -3566,11 +3607,7 @@ fun WebViewScreen(
     CompositionLocalProvider(LocalBrowserChromeHost provides if (shouldShowTopBar) chromeHost else null) {
     Scaffold(
 
-        contentWindowInsets = if (hideToolbar) {
-            WindowInsets(0)
-        } else {
-            ScaffoldDefaults.contentWindowInsets
-        },
+        contentWindowInsets = webViewScaffoldInsets(hideToolbar, toolbarCfg?.keyboardAdjustMode),
         modifier = (if (hideToolbar) Modifier.fillMaxSize() else Modifier).then(panelImePadding),
         topBar = {
             if (shouldShowTopBar) {
@@ -3666,7 +3703,7 @@ fun WebViewScreen(
 
         Box(modifier = contentModifier) {
 
-            if (autoRefreshRemaining > 0 && autoRefreshController?.countdownVisible == true) {
+            if (autoRefreshRemaining > 0 && autoRefreshConfig?.autoRefreshShowCountdown == true) {
                 AutoRefreshCountdownChip(
                     remainingSeconds = autoRefreshRemaining,
                     onClick = { autoRefreshController?.pauseBriefly() },
@@ -3923,6 +3960,7 @@ fun WebViewScreen(
                                     (context as? WebViewActivity)?.browserSurface = surface
                                     webViewRef = parked
                                     onWebViewCreated(parked, webApp)
+                                    (context as? WebViewActivity)?.attachPageResume(webApp, surface)
                                     addView(parked)
                                 }
                             }
@@ -4011,7 +4049,10 @@ fun WebViewScreen(
                                 }
                                 tag = surface
                                 browserSurfaceRef = surface
-                                (context as? WebViewActivity)?.browserSurface = surface
+                                (context as? WebViewActivity)?.let { host ->
+                                    host.browserSurface = surface
+                                    host.attachPageResume(webApp, surface)
+                                }
                                 val createdWebView = surface.webView
                                 if (createdWebView == null &&
                                     (webApp?.webViewConfig?.enableMediaSession == true ||
@@ -4169,9 +4210,10 @@ fun WebViewScreen(
                                             .isUsableRestoredUrl(restored.currentItem?.url, externalJumpUrl)
                                     ) {
                                         host?.markResumeConsumed()
+                                        host?.pageResume?.restoreFromHistory(restored.currentItem?.url)
                                         adBlocker.runWhenRulesInstalled { reload() }
                                     } else {
-                                        val startUrl = host?.consumeResumeUrl() ?: targetUrl
+                                        val startUrl = host?.resolveBrowserStartUrl(targetUrl) ?: targetUrl
                                         adBlocker.runWhenRulesInstalled { loadUrl(startUrl) }
                                     }
                                     }
@@ -4191,7 +4233,7 @@ fun WebViewScreen(
                                         )
                                     )
                                     if (targetUrl.isNotEmpty()) {
-                                        val startUrl = (context as? WebViewActivity)?.consumeResumeUrl() ?: targetUrl
+                                        val startUrl = (context as? WebViewActivity)?.resolveBrowserStartUrl(targetUrl) ?: targetUrl
                                         adBlocker.runWhenRulesInstalled { loadInBrowser(startUrl) }
                                     }
                                 }
@@ -4206,14 +4248,17 @@ fun WebViewScreen(
                         onRelease = { swipeLayout ->
                             val surface = swipeLayout.tag as? BrowserSurface
                             val retained = surface?.webView
-                            if (retained != null &&
+                            val retired = retained != null && webViewManager.isWebViewRetired(retained)
+                            if (!retired && retained != null &&
                                 com.webtoapp.core.webview.FileChooserLifetime.shouldRetain(retained)
                             ) {
                                 (retained.parent as? android.view.ViewGroup)?.removeView(retained)
                                 swipeLayout.removeAllViews()
                             } else {
-                                surface?.webView?.let { webViewManager.discardWebView(it) }
-                                surface?.destroy()
+                                if (!retired) {
+                                    surface?.webView?.let { webViewManager.discardWebView(it) }
+                                    surface?.destroy()
+                                }
                                 if (browserSurfaceRef === surface) browserSurfaceRef = null
                                 (context as? WebViewActivity)?.releaseSurfaceRefs(surface)
                                 swipeLayout.removeAllViews()
