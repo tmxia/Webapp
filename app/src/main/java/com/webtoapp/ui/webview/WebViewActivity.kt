@@ -994,7 +994,7 @@ open class WebViewActivity : AppCompatActivity() {
             }
         } else null
 
-        savedInstanceState?.let { webViewStateBundle = it }
+        webViewStateBundle = com.webtoapp.core.webview.WebViewRestoreGuard.readActivityState(savedInstanceState)
         launchDirectUrl = directUrl
         launchPreviewApp = previewApp
         if (this is WebViewDocumentActivity) {
@@ -1460,7 +1460,12 @@ open class WebViewActivity : AppCompatActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        browserSurface?.saveState(outState) ?: webView?.saveState(outState)
+        val currentView = browserSurface?.webView ?: webView
+        val restoreGuard = com.webtoapp.core.webview.WebViewRestoreGuard
+        outState.putBundle(
+            restoreGuard.ACTIVITY_STATE_KEY,
+            if (currentView != null) restoreGuard.captureState(currentView) else webViewStateBundle
+        )
         persistResumeUrl()
     }
 
@@ -1488,8 +1493,8 @@ open class WebViewActivity : AppCompatActivity() {
         return bundle
     }
 
-    internal fun stashWebViewState(bundle: Bundle) {
-        webViewStateBundle = bundle
+    internal fun stashWebViewState(view: WebView) {
+        webViewStateBundle = com.webtoapp.core.webview.WebViewRestoreGuard.captureState(view)
     }
 
     internal fun clearWebViewRefs(retired: WebView? = null) {
@@ -3386,18 +3391,14 @@ fun WebViewScreen(
             override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {}
             override fun onLowMemory() {}
             override fun onTrimMemory(level: Int) {
-                if (!com.webtoapp.core.webview.WebViewMemoryTrimmer.onTrimMemory(level, context)) return
+                if (!com.webtoapp.core.webview.WebViewMemoryTrimmer.onTrimMemory(level)) return
                 if (com.webtoapp.core.webview.FileChooserLifetime.isOpen()) {
                     AppLogger.w("WebViewActivity", "WebView callback in flight — keeping the WebView through trim")
                     return
                 }
                 val wv = webViewRef ?: return
                 if (memoryTeardownPending) return
-                val bundle = android.os.Bundle()
-                runCatching { wv.saveState(bundle) }
-                if (!bundle.isEmpty) {
-                    (context as? WebViewActivity)?.stashWebViewState(bundle)
-                }
+                (context as? WebViewActivity)?.stashWebViewState(wv)
                 AppLogger.w("WebViewActivity", "TRIM_MEMORY_COMPLETE — tearing down WebView, will rebuild on resume")
                 runCatching {
                     wv.stopLoading()
@@ -4016,7 +4017,7 @@ fun WebViewScreen(
                                     config = previewWebViewConfig,
                                     webViewManager = webViewManager,
                                     callbacks = webViewCallbacks,
-                                    adBlocker = com.webtoapp.WebToAppApplication.adBlock,
+                                    adBlocker = { com.webtoapp.WebToAppApplication.adBlock },
                                     pluginsEnabled = pluginsEnabled,
                                     pluginEntryStyle = previewPluginEntryStyle,
                                     pluginPanelStyle = previewPluginPanelStyle,
@@ -4203,15 +4204,16 @@ fun WebViewScreen(
                                     tracker.scheduleSample(80L, settle = true)
                                     val host = context as? WebViewActivity
                                     val savedState = host?.consumeWebViewState()
-                                    val restored = savedState?.let { restoreState(it) }
-                                    val externalJumpUrl = if (restored != null) host?.consumeExternalJump() else null
-                                    if (restored != null &&
-                                        com.webtoapp.core.webview.WebViewRestoreGuard
-                                            .isUsableRestoredUrl(restored.currentItem?.url, externalJumpUrl)
-                                    ) {
+                                    val restoreGuard = com.webtoapp.core.webview.WebViewRestoreGuard
+                                    val restored = savedState?.let { restoreGuard.restoreHistory(this, it) }
+                                    val restoredUrl = restored?.currentItem?.url ?: savedState?.let(restoreGuard::fallbackUrl)
+                                    val externalJumpUrl = if (restoredUrl != null) host?.consumeExternalJump() else null
+                                    if (restoredUrl != null && restoreGuard.isUsableRestoredUrl(restoredUrl, externalJumpUrl)) {
                                         host?.markResumeConsumed()
-                                        host?.pageResume?.restoreFromHistory(restored.currentItem?.url)
-                                        adBlocker.runWhenRulesInstalled { reload() }
+                                        host?.pageResume?.restoreFromHistory(restoredUrl)
+                                        adBlocker.runWhenRulesInstalled {
+                                            if (restored != null) reload() else loadUrl(restoredUrl)
+                                        }
                                     } else {
                                         val startUrl = host?.resolveBrowserStartUrl(targetUrl) ?: targetUrl
                                         adBlocker.runWhenRulesInstalled { loadUrl(startUrl) }

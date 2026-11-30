@@ -15,6 +15,9 @@ class WtaWebView(context: Context) : WebView(context) {
 
 
     var siteId: String? = null
+    internal var restoredStartUrl: String? = null
+    internal var hasOpenedEditor = false
+        private set
 
     var keepPlayingInBackground: Boolean = false
 
@@ -38,6 +41,9 @@ class WtaWebView(context: Context) : WebView(context) {
 
     override fun onCreateInputConnection(outAttrs: EditorInfo): InputConnection? {
         val connection = super.onCreateInputConnection(outAttrs)
+        if (connection != null && outAttrs.inputType != android.text.InputType.TYPE_NULL) {
+            hasOpenedEditor = true
+        }
         if (resources.configuration.keyboard == Configuration.KEYBOARD_QWERTY) {
             outAttrs.imeOptions = stripEnterAction(outAttrs.imeOptions)
         }
