@@ -5,6 +5,19 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 
 object StringsE {
+    val previewNeedsUpdatedWebView: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "请更新 Android 系统 WebView，以使用此项目的证书信任设置进行预览。"
+        AppLanguage.ENGLISH -> "Update Android System WebView to preview this project with its certificate trust settings."
+        AppLanguage.ARABIC -> "حدّث Android System WebView لمعاينة المشروع باستخدام إعدادات الثقة بالشهادات الخاصة به."
+        AppLanguage.PORTUGUESE -> "Atualize o Android System WebView para pré-visualizar este projeto com as configurações de confiança de certificados escolhidas."
+        AppLanguage.SPANISH -> "Actualiza Android System WebView para previsualizar este proyecto con sus ajustes de confianza en certificados."
+        AppLanguage.FRENCH -> "Mettez à jour Android System WebView pour prévisualiser ce projet avec ses paramètres de confiance des certificats."
+        AppLanguage.GERMAN -> "Aktualisiere Android System WebView, um die Zertifikatseinstellungen dieses Projekts in der Vorschau zu verwenden."
+        AppLanguage.RUSSIAN -> "Обновите Android System WebView для предпросмотра проекта с его настройками доверия к сертификатам."
+        AppLanguage.JAPANESE -> "このプロジェクトの証明書の信頼設定でプレビューするには、Android システムの WebView を更新してください。"
+        AppLanguage.KOREAN -> "이 프로젝트의 인증서 신뢰 설정으로 미리 보려면 Android 시스템 WebView를 업데이트하세요."
+    }
+
     val communityExtStoreTitle: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "插件市场"
         AppLanguage.ENGLISH -> "Plugin Market"
@@ -13106,6 +13119,32 @@ object StringsE {
         AppLanguage.RUSSIAN -> "Параметры сборки"
         AppLanguage.JAPANESE -> "ビルドオプション"
         AppLanguage.KOREAN -> "빌드 옵션"
+    }
+
+    val androidTvMode: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "兼容 Android TV"
+        AppLanguage.ENGLISH -> "Android TV compatibility"
+        AppLanguage.ARABIC -> "التوافق مع Android TV"
+        AppLanguage.PORTUGUESE -> "Compatibilidade com Android TV"
+        AppLanguage.SPANISH -> "Compatibilidad con Android TV"
+        AppLanguage.FRENCH -> "Compatibilité Android TV"
+        AppLanguage.GERMAN -> "Android TV-Kompatibilität"
+        AppLanguage.RUSSIAN -> "Совместимость с Android TV"
+        AppLanguage.JAPANESE -> "Android TV 互換性"
+        AppLanguage.KOREAN -> "Android TV 호환성"
+    }
+
+    val androidTvCompatibilityHint: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "保留手机设置。在电视上，网页使用系统 WebView、JavaScript、全屏和遥控器光标。GeckoView 的 ECH 不可用。"
+        AppLanguage.ENGLISH -> "Keeps your phone settings. On TV, web pages use System WebView, JavaScript, fullscreen and a remote cursor. GeckoView ECH is unavailable on TV."
+        AppLanguage.ARABIC -> "تُحفظ إعدادات الهاتف. على التلفزيون تستخدم الصفحات WebView النظام وJavaScript وملء الشاشة ومؤشر الريموت. لا يتوفر ECH الخاص بـ GeckoView على التلفزيون."
+        AppLanguage.PORTUGUESE -> "Mantém as configurações do celular. Na TV, as páginas usam WebView do sistema, JavaScript, tela cheia e cursor do controle remoto. O ECH do GeckoView fica indisponível na TV."
+        AppLanguage.SPANISH -> "Conserva los ajustes del móvil. En la TV, las páginas usan WebView del sistema, JavaScript, pantalla completa y cursor del mando. ECH de GeckoView no está disponible en la TV."
+        AppLanguage.FRENCH -> "Conserve les réglages du téléphone. Sur TV, les pages utilisent WebView système, JavaScript, le plein écran et le curseur de la télécommande. ECH de GeckoView est indisponible sur TV."
+        AppLanguage.GERMAN -> "Behält die Handy-Einstellungen bei. Auf dem Fernseher nutzen Webseiten System-WebView, JavaScript, Vollbild und einen Fernbedienungscursor. GeckoView-ECH ist dort nicht verfügbar."
+        AppLanguage.RUSSIAN -> "Сохраняет настройки телефона. На ТВ страницы используют системный WebView, JavaScript, полный экран и курсор пульта. ECH из GeckoView на ТВ недоступен."
+        AppLanguage.JAPANESE -> "スマートフォンの設定は保持されます。テレビではシステム WebView、JavaScript、全画面表示、リモコンカーソルを使用します。GeckoView の ECH はテレビでは使えません。"
+        AppLanguage.KOREAN -> "휴대전화 설정을 유지합니다. TV에서는 시스템 WebView, JavaScript, 전체 화면과 리모컨 커서를 사용합니다. TV에서는 GeckoView ECH를 사용할 수 없습니다."
     }
 
     val forceFullRebuild: String get() = when (Strings.lang) {
