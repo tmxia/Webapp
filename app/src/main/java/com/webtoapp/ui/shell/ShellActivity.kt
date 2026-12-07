@@ -21,6 +21,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.*
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
+import com.webtoapp.BuildConfig
 import com.webtoapp.WebToAppApplication
 import com.webtoapp.core.i18n.Strings
 import com.webtoapp.ui.theme.ShellTheme
@@ -101,6 +102,10 @@ class ShellActivity : AppCompatActivity() {
 
     private var webViewStateBundle: Bundle? = null
     private var shellConfig: com.webtoapp.core.shell.ShellConfig? = null
+    private var htmlSiteStartup: HtmlShellStartup? = null
+
+    internal fun htmlSiteStartup(config: com.webtoapp.core.shell.ShellConfig): HtmlShellStartup? =
+        htmlSiteStartup?.takeIf { config === shellConfig && !it.closed }
 
     private val mouseInputCompat = com.webtoapp.core.webview.MouseInputCompat()
 
@@ -458,6 +463,7 @@ class ShellActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
 
         ShellActivityInit.initLogger(this)
+        ShellWebViewStartup.schedule(this)
 
         try {
             enableEdgeToEdge()
@@ -499,6 +505,12 @@ class ShellActivity : AppCompatActivity() {
             return
         }
 
+        if (config.engineType == com.webtoapp.core.shell.GodotAndroidRuntime.engineType && BuildConfig.SHELL_RUNTIME_ONLY) {
+            startActivity(Intent().setClassName(packageName, com.webtoapp.core.shell.GodotAndroidRuntime.activityName))
+            finish()
+            return
+        }
+
         com.webtoapp.core.shell.ShellLogger.i("ShellActivity", "配置加载成功: ${config.appName}")
         shellConfig = config
         clearBrowsingDataOnLaunch = config.webViewConfig.clearBrowsingDataOnLaunch
@@ -534,6 +546,12 @@ class ShellActivity : AppCompatActivity() {
         }
 
         ShellHardeningGuard.start(this, config.hardeningEnabled, config.hardeningThreatResponse)
+        if (BuildConfig.SHELL_RUNTIME_ONLY && !config.activationEnabled &&
+            !ShellActivityInit.opensAsFloatingWindow(config) &&
+            config.appType.trim().uppercase() in setOf("HTML", "FRONTEND")
+        ) {
+            htmlSiteStartup = HtmlShellStartup(applicationContext, config).also { it.start(lifecycleScope) }
+        }
 
         com.webtoapp.core.shell.ShellLogger.logFeature("Config", "加载配置", buildString {
             append("后台运行=${config.backgroundRunEnabled}, ")
@@ -1237,6 +1255,8 @@ class ShellActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        htmlSiteStartup?.close()
+        htmlSiteStartup = null
         pageResume?.detach()
         backgroundMedia.close()
         directoryPickerHost.cancelPending()

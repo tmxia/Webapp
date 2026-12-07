@@ -10046,58 +10046,6 @@ object StringsA {
         AppLanguage.KOREAN -> "모델 선택"
     }
 
-    val describeIcon: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "描述你想要的图标"
-        AppLanguage.ENGLISH -> "Describe the icon you want"
-        AppLanguage.ARABIC -> "صف الأيقونة التي تريدها"
-        AppLanguage.PORTUGUESE -> "Descreva o ícone que você quer"
-        AppLanguage.SPANISH -> "Describe el icono que quieres"
-        AppLanguage.FRENCH -> "Décrivez l'icône que vous voulez"
-        AppLanguage.GERMAN -> "Beschreiben Sie das Symbol, das Sie möchten"
-        AppLanguage.RUSSIAN -> "Опишите иконку, которую хотите"
-        AppLanguage.JAPANESE -> "欲しいアイコンを説明してください"
-        AppLanguage.KOREAN -> "원하는 아이콘을 설명하세요"
-    }
-
-    val iconDescriptionExample: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "例如：一个蓝色渐变的音乐播放器图标"
-        AppLanguage.ENGLISH -> "e.g.: A blue gradient music player icon"
-        AppLanguage.ARABIC -> "مثال: أيقونة مشغل موسيقى بتدرج أزرق"
-        AppLanguage.PORTUGUESE -> "ex.: Um ícone de player de música com gradiente azul"
-        AppLanguage.SPANISH -> "ej.: Un icono de reproductor de música con degradado azul"
-        AppLanguage.FRENCH -> "ex. : Une icône de lecteur de musique avec dégradé bleu"
-        AppLanguage.GERMAN -> "z. B.: Ein Musikplayer-Symbol mit blauem Verlauf"
-        AppLanguage.RUSSIAN -> "напр.: Иконка музыкального плеера с синим градиентом"
-        AppLanguage.JAPANESE -> "例: 青いグラデーションの音楽プレーヤーアイコン"
-        AppLanguage.KOREAN -> "예: 파란색 그라데이션 음악 플레이어 아이콘"
-    }
-
-    val generationResult: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "生成结果"
-        AppLanguage.ENGLISH -> "Generation Result"
-        AppLanguage.ARABIC -> "نتيجة التوليد"
-        AppLanguage.PORTUGUESE -> "Resultado da Geração"
-        AppLanguage.SPANISH -> "Resultado de Generación"
-        AppLanguage.FRENCH -> "Résultat de Génération"
-        AppLanguage.GERMAN -> "Generierungsergebnis"
-        AppLanguage.RUSSIAN -> "Результат генерации"
-        AppLanguage.JAPANESE -> "生成結果"
-        AppLanguage.KOREAN -> "생성 결과"
-    }
-
-    val useThisIcon: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "使用此图标"
-        AppLanguage.ENGLISH -> "Use This Icon"
-        AppLanguage.ARABIC -> "استخدام هذه الأيقونة"
-        AppLanguage.PORTUGUESE -> "Usar Este Ícone"
-        AppLanguage.SPANISH -> "Usar Este Icono"
-        AppLanguage.FRENCH -> "Utiliser cet icône"
-        AppLanguage.GERMAN -> "Dieses Symbol verwenden"
-        AppLanguage.RUSSIAN -> "Использовать эту иконку"
-        AppLanguage.JAPANESE -> "このアイコンを使用"
-        AppLanguage.KOREAN -> "이 아이콘 사용"
-    }
-
     val saving: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "保存中..."
         AppLanguage.ENGLISH -> "Saving..."
@@ -10109,32 +10057,6 @@ object StringsA {
         AppLanguage.RUSSIAN -> "Сохранение..."
         AppLanguage.JAPANESE -> "保存中..."
         AppLanguage.KOREAN -> "저장 중..."
-    }
-
-    val generateIcon: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "生成图标"
-        AppLanguage.ENGLISH -> "Generate Icon"
-        AppLanguage.ARABIC -> "توليد الأيقونة"
-        AppLanguage.PORTUGUESE -> "Gerar Ícone"
-        AppLanguage.SPANISH -> "Generar Icono"
-        AppLanguage.FRENCH -> "Générer l'icône"
-        AppLanguage.GERMAN -> "Symbol generieren"
-        AppLanguage.RUSSIAN -> "Сгенерировать иконку"
-        AppLanguage.JAPANESE -> "アイコンを生成"
-        AppLanguage.KOREAN -> "아이콘 생성"
-    }
-
-    val regenerate: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "重新生成"
-        AppLanguage.ENGLISH -> "Regenerate"
-        AppLanguage.ARABIC -> "إعادة التوليد"
-        AppLanguage.PORTUGUESE -> "Regenerar"
-        AppLanguage.SPANISH -> "Regenerar"
-        AppLanguage.FRENCH -> "Régénérer"
-        AppLanguage.GERMAN -> "Neu generieren"
-        AppLanguage.RUSSIAN -> "Перегенерировать"
-        AppLanguage.JAPANESE -> "再生成"
-        AppLanguage.KOREAN -> "다시 생성"
     }
 
     val backgroundType: String get() = when (Strings.lang) {
@@ -10278,84 +10200,6 @@ object StringsA {
         AppLanguage.RUSSIAN -> "Ошибка загрузки, попробуйте снова"
         AppLanguage.JAPANESE -> "ダウンロード失敗、再試行してください"
         AppLanguage.KOREAN -> "다운로드 실패, 다시 시도하세요"
-    }
-
-    val aiGenerateIcon: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "AI 生成图标"
-        AppLanguage.ENGLISH -> "AI Generate Icon"
-        AppLanguage.ARABIC -> "توليد أيقونة AI"
-        AppLanguage.PORTUGUESE -> "Gerar Ícone por IA"
-        AppLanguage.SPANISH -> "Generar Icono con IA"
-        AppLanguage.FRENCH -> "Générer l'icône par IA"
-        AppLanguage.GERMAN -> "KI-Symbol generieren"
-        AppLanguage.RUSSIAN -> "Сгенерировать иконку ИИ"
-        AppLanguage.JAPANESE -> "AIでアイコン生成"
-        AppLanguage.KOREAN -> "AI 아이콘 생성"
-    }
-
-    val noImageGenModel: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "未找到支持图像生成的模型"
-        AppLanguage.ENGLISH -> "No image generation model found"
-        AppLanguage.ARABIC -> "لم يتم العثور على نموذج توليد الصور"
-        AppLanguage.PORTUGUESE -> "Nenhum modelo de geração de imagem encontrado"
-        AppLanguage.SPANISH -> "No se encontró modelo de generación de imágenes"
-        AppLanguage.FRENCH -> "Aucun modèle de génération d'images trouvé"
-        AppLanguage.GERMAN -> "Kein Bildgenerierungsmodell gefunden"
-        AppLanguage.RUSSIAN -> "Модель генерации изображений не найдена"
-        AppLanguage.JAPANESE -> "画像生成モデルが見つかりません"
-        AppLanguage.KOREAN -> "이미지 생성 모델을 찾을 수 없습니다"
-    }
-
-    val addImageGenModelHint: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "请在「AI设置」中添加模型并标记「图像生成」能力"
-        AppLanguage.ENGLISH -> "Please add a model in 'AI Settings' and mark 'Image Generation' capability"
-        AppLanguage.ARABIC -> "يرجى إضافة نموذج في 'إعدادات AI' وتحديد قدرة 'توليد الصور'"
-        AppLanguage.PORTUGUESE -> "Adicione um modelo em 'Configurações de IA' e marque a capacidade 'Geração de Imagem'"
-        AppLanguage.SPANISH -> "Agregue un modelo en 'Ajustes de IA' y marque la capacidad 'Generación de Imágenes'"
-        AppLanguage.FRENCH -> "Ajoutez un modèle dans « Paramètres IA » et marquez la capacité « Génération d'images »"
-        AppLanguage.GERMAN -> "Bitte Modell in 'KI-Einstellungen' hinzufügen und 'Bildgenerierung'-Fähigkeit markieren"
-        AppLanguage.RUSSIAN -> "Добавьте модель в «Настройки ИИ» и отметьте способность «Генерация изображений»"
-        AppLanguage.JAPANESE -> "「AI設定」でモデルを追加し、「画像生成」機能をマークしてください"
-        AppLanguage.KOREAN -> "'AI 설정'에서 모델을 추가하고 '이미지 생성' 기능을 표시하세요"
-    }
-
-    val referenceImages: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "参考图片（可选，最多3张）"
-        AppLanguage.ENGLISH -> "Reference images (optional, max 3)"
-        AppLanguage.ARABIC -> "صور مرجعية (اختياري، بحد أقصى 3)"
-        AppLanguage.PORTUGUESE -> "Imagens de referência (opcional, máx. 3)"
-        AppLanguage.SPANISH -> "Imágenes de referencia (opcional, máx. 3)"
-        AppLanguage.FRENCH -> "Images de référence (facultatif, max 3)"
-        AppLanguage.GERMAN -> "Referenzbilder (optional, max. 3)"
-        AppLanguage.RUSSIAN -> "Референсные изображения (необязательно, макс. 3)"
-        AppLanguage.JAPANESE -> "参照画像(任意、最大3枚)"
-        AppLanguage.KOREAN -> "참조 이미지(선택, 최대 3장)"
-    }
-
-    val addImage: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "Add image"
-        AppLanguage.ENGLISH -> "Add Image"
-        AppLanguage.ARABIC -> "إضافة صورة"
-        AppLanguage.PORTUGUESE -> "Adicionar Imagem"
-        AppLanguage.SPANISH -> "Añadir Imagen"
-        AppLanguage.FRENCH -> "Ajouter une image"
-        AppLanguage.GERMAN -> "Bild hinzufügen"
-        AppLanguage.RUSSIAN -> "Добавить изображение"
-        AppLanguage.JAPANESE -> "画像を追加"
-        AppLanguage.KOREAN -> "이미지 추가"
-    }
-
-    val generatedIcon: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "生成的图标"
-        AppLanguage.ENGLISH -> "Generated Icon"
-        AppLanguage.ARABIC -> "الأيقونة المولدة"
-        AppLanguage.PORTUGUESE -> "Ícone Gerado"
-        AppLanguage.SPANISH -> "Icono Generado"
-        AppLanguage.FRENCH -> "Icône générée"
-        AppLanguage.GERMAN -> "Generiertes Symbol"
-        AppLanguage.RUSSIAN -> "Сгенерированная иконка"
-        AppLanguage.JAPANESE -> "生成されたアイコン"
-        AppLanguage.KOREAN -> "생성된 아이콘"
     }
 
     val presetColors: String get() = when (Strings.lang) {
@@ -12414,6 +12258,227 @@ object StringsA {
         AppLanguage.KOREAN -> "클론 설치는 서명 검증이 없는 앱에서만 작동하며 호환성이 제한적입니다. 대신 '바로가기' 기능을 사용하는 것을 권장합니다."
     }
 
+    val createLibraryIcon: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "创建图标"
+        AppLanguage.ENGLISH -> "Create icon"
+        AppLanguage.ARABIC -> "إنشاء أيقونة"
+        AppLanguage.PORTUGUESE -> "Criar ícone"
+        AppLanguage.SPANISH -> "Crear icono"
+        AppLanguage.FRENCH -> "Créer une icône"
+        AppLanguage.GERMAN -> "Symbol erstellen"
+        AppLanguage.RUSSIAN -> "Создать значок"
+        AppLanguage.JAPANESE -> "アイコンを作成"
+        AppLanguage.KOREAN -> "아이콘 만들기"
+    }
+
+    val iconEditorSymbol: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "图案"
+        AppLanguage.ENGLISH -> "Symbol"
+        AppLanguage.ARABIC -> "رمز"
+        AppLanguage.PORTUGUESE -> "Símbolo"
+        AppLanguage.SPANISH -> "Símbolo"
+        AppLanguage.FRENCH -> "Symbole"
+        AppLanguage.GERMAN -> "Symbol"
+        AppLanguage.RUSSIAN -> "Символ"
+        AppLanguage.JAPANESE -> "シンボル"
+        AppLanguage.KOREAN -> "심볼"
+    }
+
+    val iconEditorStyle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "样式"
+        AppLanguage.ENGLISH -> "Style"
+        AppLanguage.ARABIC -> "النمط"
+        AppLanguage.PORTUGUESE -> "Estilo"
+        AppLanguage.SPANISH -> "Estilo"
+        AppLanguage.FRENCH -> "Style"
+        AppLanguage.GERMAN -> "Stil"
+        AppLanguage.RUSSIAN -> "Стиль"
+        AppLanguage.JAPANESE -> "スタイル"
+        AppLanguage.KOREAN -> "스타일"
+    }
+
+    val iconEditorSearch: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "搜索图标"
+        AppLanguage.ENGLISH -> "Search symbols"
+        AppLanguage.ARABIC -> "البحث عن الرموز"
+        AppLanguage.PORTUGUESE -> "Buscar símbolos"
+        AppLanguage.SPANISH -> "Buscar símbolos"
+        AppLanguage.FRENCH -> "Rechercher un symbole"
+        AppLanguage.GERMAN -> "Symbole suchen"
+        AppLanguage.RUSSIAN -> "Поиск символов"
+        AppLanguage.JAPANESE -> "シンボルを検索"
+        AppLanguage.KOREAN -> "심볼 검색"
+    }
+
+    val iconEditorNoResults: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "没有找到匹配的图标"
+        AppLanguage.ENGLISH -> "No matching symbols"
+        AppLanguage.ARABIC -> "لا توجد رموز مطابقة"
+        AppLanguage.PORTUGUESE -> "Nenhum símbolo encontrado"
+        AppLanguage.SPANISH -> "No se encontraron símbolos"
+        AppLanguage.FRENCH -> "Aucun symbole correspondant"
+        AppLanguage.GERMAN -> "Keine passenden Symbole"
+        AppLanguage.RUSSIAN -> "Подходящих символов нет"
+        AppLanguage.JAPANESE -> "一致するシンボルがありません"
+        AppLanguage.KOREAN -> "일치하는 심볼이 없습니다"
+    }
+
+    val iconEditorLoadFailed: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "无法加载本地图标素材"
+        AppLanguage.ENGLISH -> "Could not load local symbols"
+        AppLanguage.ARABIC -> "تعذر تحميل الرموز المحلية"
+        AppLanguage.PORTUGUESE -> "Não foi possível carregar os símbolos locais"
+        AppLanguage.SPANISH -> "No se pudieron cargar los símbolos locales"
+        AppLanguage.FRENCH -> "Impossible de charger les symboles locaux"
+        AppLanguage.GERMAN -> "Lokale Symbole konnten nicht geladen werden"
+        AppLanguage.RUSSIAN -> "Не удалось загрузить локальные символы"
+        AppLanguage.JAPANESE -> "ローカルのシンボルを読み込めませんでした"
+        AppLanguage.KOREAN -> "로컬 심볼을 불러올 수 없습니다"
+    }
+
+    val iconEditorRandom: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "随机搭配"
+        AppLanguage.ENGLISH -> "Randomize"
+        AppLanguage.ARABIC -> "عشوائي"
+        AppLanguage.PORTUGUESE -> "Aleatório"
+        AppLanguage.SPANISH -> "Al azar"
+        AppLanguage.FRENCH -> "Au hasard"
+        AppLanguage.GERMAN -> "Zufällig"
+        AppLanguage.RUSSIAN -> "Случайно"
+        AppLanguage.JAPANESE -> "ランダム"
+        AppLanguage.KOREAN -> "무작위"
+    }
+
+    val iconEditorForeground: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "前景色"
+        AppLanguage.ENGLISH -> "Foreground color"
+        AppLanguage.ARABIC -> "لون المقدمة"
+        AppLanguage.PORTUGUESE -> "Cor do símbolo"
+        AppLanguage.SPANISH -> "Color del símbolo"
+        AppLanguage.FRENCH -> "Couleur du symbole"
+        AppLanguage.GERMAN -> "Vordergrundfarbe"
+        AppLanguage.RUSSIAN -> "Цвет символа"
+        AppLanguage.JAPANESE -> "前景色"
+        AppLanguage.KOREAN -> "전경색"
+    }
+
+    val iconEditorShape: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "形状"
+        AppLanguage.ENGLISH -> "Shape"
+        AppLanguage.ARABIC -> "الشكل"
+        AppLanguage.PORTUGUESE -> "Forma"
+        AppLanguage.SPANISH -> "Forma"
+        AppLanguage.FRENCH -> "Forme"
+        AppLanguage.GERMAN -> "Form"
+        AppLanguage.RUSSIAN -> "Форма"
+        AppLanguage.JAPANESE -> "形状"
+        AppLanguage.KOREAN -> "모양"
+    }
+
+    val iconEditorCircle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "圆形"
+        AppLanguage.ENGLISH -> "Circle"
+        AppLanguage.ARABIC -> "دائرة"
+        AppLanguage.PORTUGUESE -> "Círculo"
+        AppLanguage.SPANISH -> "Círculo"
+        AppLanguage.FRENCH -> "Cercle"
+        AppLanguage.GERMAN -> "Kreis"
+        AppLanguage.RUSSIAN -> "Круг"
+        AppLanguage.JAPANESE -> "円"
+        AppLanguage.KOREAN -> "원"
+    }
+
+    val iconEditorRounded: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "圆角方形"
+        AppLanguage.ENGLISH -> "Rounded square"
+        AppLanguage.ARABIC -> "مربع مستدير"
+        AppLanguage.PORTUGUESE -> "Quadrado arred."
+        AppLanguage.SPANISH -> "Cuadrado redond."
+        AppLanguage.FRENCH -> "Carré arrondi"
+        AppLanguage.GERMAN -> "Abgerundet"
+        AppLanguage.RUSSIAN -> "Скруглённый"
+        AppLanguage.JAPANESE -> "角丸四角"
+        AppLanguage.KOREAN -> "둥근 사각형"
+    }
+
+    val iconEditorSquircle: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "超椭圆"
+        AppLanguage.ENGLISH -> "Squircle"
+        AppLanguage.ARABIC -> "مربع بيضاوي"
+        AppLanguage.PORTUGUESE -> "Superelipse"
+        AppLanguage.SPANISH -> "Superelipse"
+        AppLanguage.FRENCH -> "Superellipse"
+        AppLanguage.GERMAN -> "Superellipse"
+        AppLanguage.RUSSIAN -> "Суперэллипс"
+        AppLanguage.JAPANESE -> "スーパー楕円"
+        AppLanguage.KOREAN -> "초타원"
+    }
+
+    val iconEditorRadius: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "圆角半径"
+        AppLanguage.ENGLISH -> "Corner radius"
+        AppLanguage.ARABIC -> "نصف قطر الزوايا"
+        AppLanguage.PORTUGUESE -> "Raio dos cantos"
+        AppLanguage.SPANISH -> "Radio de esquina"
+        AppLanguage.FRENCH -> "Rayon des coins"
+        AppLanguage.GERMAN -> "Eckenradius"
+        AppLanguage.RUSSIAN -> "Радиус углов"
+        AppLanguage.JAPANESE -> "角の半径"
+        AppLanguage.KOREAN -> "모서리 반경"
+    }
+
+    val iconEditorScale: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "图案大小"
+        AppLanguage.ENGLISH -> "Symbol size"
+        AppLanguage.ARABIC -> "حجم الرمز"
+        AppLanguage.PORTUGUESE -> "Tamanho do símbolo"
+        AppLanguage.SPANISH -> "Tamaño del símbolo"
+        AppLanguage.FRENCH -> "Taille du symbole"
+        AppLanguage.GERMAN -> "Symbolgröße"
+        AppLanguage.RUSSIAN -> "Размер символа"
+        AppLanguage.JAPANESE -> "シンボルのサイズ"
+        AppLanguage.KOREAN -> "심볼 크기"
+    }
+
+    val iconEditorSafeArea: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "图案最多占画布的 66%，为启动器遮罩留出空间。"
+        AppLanguage.ENGLISH -> "The symbol uses up to 66% of the canvas to leave room for launcher masks."
+        AppLanguage.ARABIC -> "يشغل الرمز ما يصل إلى 66٪ من اللوحة لترك مساحة لقناع المشغّل."
+        AppLanguage.PORTUGUESE -> "O símbolo ocupa até 66% da área para deixar espaço para as máscaras do iniciador."
+        AppLanguage.SPANISH -> "El símbolo ocupa hasta el 66% del lienzo para dejar espacio para las máscaras del lanzador."
+        AppLanguage.FRENCH -> "Le symbole occupe jusqu’à 66 % de la zone pour laisser de la place aux masques du lanceur."
+        AppLanguage.GERMAN -> "Das Symbol nutzt bis zu 66 % der Fläche, damit Platz für Launcher-Masken bleibt."
+        AppLanguage.RUSSIAN -> "Символ занимает до 66% холста, оставляя место для маски лаунчера."
+        AppLanguage.JAPANESE -> "ランチャーのマスクに備え、シンボルの大きさはキャンバスの 66% までです。"
+        AppLanguage.KOREAN -> "런처 마스크를 위한 공간을 확보하도록 심볼은 캔버스의 최대 66%를 사용합니다."
+    }
+
+    val iconEditorOriginal: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "原图"
+        AppLanguage.ENGLISH -> "Original"
+        AppLanguage.ARABIC -> "أصلي"
+        AppLanguage.PORTUGUESE -> "Original"
+        AppLanguage.SPANISH -> "Original"
+        AppLanguage.FRENCH -> "Original"
+        AppLanguage.GERMAN -> "Original"
+        AppLanguage.RUSSIAN -> "Оригинал"
+        AppLanguage.JAPANESE -> "元の画像"
+        AppLanguage.KOREAN -> "원본"
+    }
+
+    val iconEditorSave: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "保存并使用"
+        AppLanguage.ENGLISH -> "Save and use"
+        AppLanguage.ARABIC -> "حفظ واستخدام"
+        AppLanguage.PORTUGUESE -> "Salvar e usar"
+        AppLanguage.SPANISH -> "Guardar y usar"
+        AppLanguage.FRENCH -> "Enregistrer et utiliser"
+        AppLanguage.GERMAN -> "Speichern und nutzen"
+        AppLanguage.RUSSIAN -> "Сохранить и применить"
+        AppLanguage.JAPANESE -> "保存して使用"
+        AppLanguage.KOREAN -> "저장하고 사용"
+    }
+
     val iconLibrary: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "图标库"
         AppLanguage.ENGLISH -> "Icon Library"
@@ -12427,32 +12492,6 @@ object StringsA {
         AppLanguage.KOREAN -> "아이콘 라이브러리"
     }
 
-    val selectIconOrGenerate: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "选择图标或使用AI生成新图标"
-        AppLanguage.ENGLISH -> "Select icon or generate new one with AI"
-        AppLanguage.ARABIC -> "اختر أيقونة أو أنشئ واحدة جديدة بالذكاء الاصطناعي"
-        AppLanguage.PORTUGUESE -> "Selecione um ícone ou gere um novo com IA"
-        AppLanguage.SPANISH -> "Seleccione un icono o genere uno nuevo con IA"
-        AppLanguage.FRENCH -> "Sélectionnez une icône ou générez-en une nouvelle avec l'IA"
-        AppLanguage.GERMAN -> "Symbol auswählen oder neues mit KI generieren"
-        AppLanguage.RUSSIAN -> "Выберите иконку или создайте новую с помощью ИИ"
-        AppLanguage.JAPANESE -> "アイコンを選択またはAIで新規生成"
-        AppLanguage.KOREAN -> "아이콘을 선택하거나 AI로 새로 생성"
-    }
-
-    val useAiToGenerateIcon: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "使用AI模型生成自定义图标"
-        AppLanguage.ENGLISH -> "Use AI model to generate custom icon"
-        AppLanguage.ARABIC -> "استخدم نموذج الذكاء الاصطناعي لإنشاء أيقونة مخصصة"
-        AppLanguage.PORTUGUESE -> "Use modelo de IA para gerar ícone personalizado"
-        AppLanguage.SPANISH -> "Use modelo de IA para generar icono personalizado"
-        AppLanguage.FRENCH -> "Utilisez un modèle d'IA pour générer une icône personnalisée"
-        AppLanguage.GERMAN -> "KI-Modell verwenden, um benutzerdefiniertes Symbol zu generieren"
-        AppLanguage.RUSSIAN -> "Используйте модель ИИ для создания пользовательской иконки"
-        AppLanguage.JAPANESE -> "AIモデルを使用してカスタムアイコンを生成"
-        AppLanguage.KOREAN -> "AI 모델을 사용하여 맞춤 아이콘 생성"
-    }
-
     val iconLibraryEmpty: String get() = when (Strings.lang) {
         AppLanguage.CHINESE -> "图标库为空"
         AppLanguage.ENGLISH -> "Icon library is empty"
@@ -12464,19 +12503,6 @@ object StringsA {
         AppLanguage.RUSSIAN -> "Библиотека иконок пуста"
         AppLanguage.JAPANESE -> "アイコンライブラリが空です"
         AppLanguage.KOREAN -> "아이콘 라이브러리가 비어 있습니다"
-    }
-
-    val iconLibraryEmptyHint: String get() = when (Strings.lang) {
-        AppLanguage.CHINESE -> "使用AI生成图标后会自动保存到这里"
-        AppLanguage.ENGLISH -> "Icons generated by AI will be saved here automatically"
-        AppLanguage.ARABIC -> "سيتم حفظ الأيقونات المُنشأة بالذكاء الاصطناعي هنا تلقائيًا"
-        AppLanguage.PORTUGUESE -> "Ícones gerados por IA serão salvos aqui automaticamente"
-        AppLanguage.SPANISH -> "Los iconos generados por IA se guardarán aquí automáticamente"
-        AppLanguage.FRENCH -> "Les icônes générées par l'IA seront enregistrées ici automatiquement"
-        AppLanguage.GERMAN -> "Von der KI generierte Symbole werden automatisch hier gespeichert"
-        AppLanguage.RUSSIAN -> "Иконки, созданные ИИ, будут автоматически сохранены здесь"
-        AppLanguage.JAPANESE -> "AIで生成されたアイコンは自動的にここに保存されます"
-        AppLanguage.KOREAN -> "AI로 생성된 아이콘은 자동으로 여기에 저장됩니다"
     }
 
     val savedIcons: String get() = when (Strings.lang) {
@@ -13049,6 +13075,32 @@ object StringsA {
         AppLanguage.RUSSIAN -> "Сбросить"
         AppLanguage.JAPANESE -> "リセット"
         AppLanguage.KOREAN -> "재설정"
+    }
+
+    val webTextSize: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "网页字体大小"
+        AppLanguage.ENGLISH -> "Webpage Text Size"
+        AppLanguage.ARABIC -> "حجم نص صفحة الويب"
+        AppLanguage.PORTUGUESE -> "Tamanho do texto da página"
+        AppLanguage.SPANISH -> "Tamaño del texto de la página"
+        AppLanguage.FRENCH -> "Taille du texte de la page"
+        AppLanguage.GERMAN -> "Textgröße der Webseite"
+        AppLanguage.RUSSIAN -> "Размер текста веб-страницы"
+        AppLanguage.JAPANESE -> "ウェブページの文字サイズ"
+        AppLanguage.KOREAN -> "웹페이지 글자 크기"
+    }
+
+    val webTextSizeHint: String get() = when (Strings.lang) {
+        AppLanguage.CHINESE -> "可与初始页面缩放同时使用"
+        AppLanguage.ENGLISH -> "Works together with initial page zoom"
+        AppLanguage.ARABIC -> "يعمل مع التكبير المبدئي للصفحة"
+        AppLanguage.PORTUGUESE -> "Funciona junto com o zoom inicial da página"
+        AppLanguage.SPANISH -> "Funciona junto con el zoom inicial de la página"
+        AppLanguage.FRENCH -> "Se combine au zoom initial de la page"
+        AppLanguage.GERMAN -> "Mit dem anfänglichen Seitenzoom kombinierbar"
+        AppLanguage.RUSSIAN -> "Можно использовать вместе с начальным масштабом страницы"
+        AppLanguage.JAPANESE -> "初期ページズームと併用できます"
+        AppLanguage.KOREAN -> "초기 페이지 확대와 함께 적용됩니다"
     }
 
     val pageZoomSettingLabel: String get() = when (Strings.lang) {
